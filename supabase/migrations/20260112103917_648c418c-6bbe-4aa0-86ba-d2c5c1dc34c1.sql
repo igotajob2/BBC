@@ -21,8 +21,8 @@ USING (is_active = true);
 CREATE POLICY "Admins can manage live updates" 
 ON public.live_updates 
 FOR ALL 
-USING (has_role(auth.uid(), 'admin'))
-WITH CHECK (has_role(auth.uid(), 'admin'));
+USING (has_role(auth.uid(), 'admin'::public.app_role))
+WITH CHECK (has_role(auth.uid(), 'admin'::public.app_role));
 
 -- Create newspapers table
 CREATE TABLE public.newspapers (
@@ -48,8 +48,8 @@ USING (is_published = true);
 CREATE POLICY "Admins can manage newspapers" 
 ON public.newspapers 
 FOR ALL 
-USING (has_role(auth.uid(), 'admin'))
-WITH CHECK (has_role(auth.uid(), 'admin'));
+USING (has_role(auth.uid(), 'admin'::public.app_role))
+WITH CHECK (has_role(auth.uid(), 'admin'::public.app_role));
 
 -- Create polls table for engagement
 CREATE TABLE public.polls (
@@ -73,8 +73,8 @@ USING (is_active = true);
 CREATE POLICY "Admins can manage polls" 
 ON public.polls 
 FOR ALL 
-USING (has_role(auth.uid(), 'admin'))
-WITH CHECK (has_role(auth.uid(), 'admin'));
+USING (has_role(auth.uid(), 'admin'::public.app_role))
+WITH CHECK (has_role(auth.uid(), 'admin'::public.app_role));
 
 -- Create poll_votes table
 CREATE TABLE public.poll_votes (

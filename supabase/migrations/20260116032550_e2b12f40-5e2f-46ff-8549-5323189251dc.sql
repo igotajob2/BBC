@@ -20,12 +20,12 @@ USING (true);
 CREATE POLICY "Admins can update site settings"
 ON public.site_settings
 FOR UPDATE
-USING (public.has_role(auth.uid(), 'admin'));
+USING (public.has_role(auth.uid(), 'admin'::public.app_role));
 
 CREATE POLICY "Admins can insert site settings"
 ON public.site_settings
 FOR INSERT
-WITH CHECK (public.has_role(auth.uid(), 'admin'));
+WITH CHECK (public.has_role(auth.uid(), 'admin'::public.app_role));
 
 -- Insert default settings
 INSERT INTO public.site_settings (key, value) VALUES

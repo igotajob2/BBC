@@ -116,13 +116,13 @@ CREATE POLICY "Active alerts are publicly readable" ON public.election_alerts FO
 CREATE POLICY "Settings are publicly readable" ON public.election_settings FOR SELECT USING (true);
 
 -- Admin write policies (using has_role function)
-CREATE POLICY "Admins can manage election states" ON public.election_states FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'));
-CREATE POLICY "Admins can manage elections" ON public.elections FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'));
-CREATE POLICY "Admins can manage candidates" ON public.election_candidates FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'));
-CREATE POLICY "Admins can manage state results" ON public.election_state_results FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'));
-CREATE POLICY "Admins can manage votes" ON public.election_votes FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'));
-CREATE POLICY "Admins can manage alerts" ON public.election_alerts FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'));
-CREATE POLICY "Admins can manage settings" ON public.election_settings FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'));
+CREATE POLICY "Admins can manage election states" ON public.election_states FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+CREATE POLICY "Admins can manage elections" ON public.elections FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+CREATE POLICY "Admins can manage candidates" ON public.election_candidates FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+CREATE POLICY "Admins can manage state results" ON public.election_state_results FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+CREATE POLICY "Admins can manage votes" ON public.election_votes FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+CREATE POLICY "Admins can manage alerts" ON public.election_alerts FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
+CREATE POLICY "Admins can manage settings" ON public.election_settings FOR ALL TO authenticated USING (public.has_role(auth.uid(), 'admin'::public.app_role));
 
 -- Triggers for updated_at
 CREATE TRIGGER update_elections_updated_at BEFORE UPDATE ON public.elections
