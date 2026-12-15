@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { US_STATES, getStatusColor } from '@/lib/us-states';
+import { assetUrl } from '@/lib/assetUrl';
 
 interface StateResult {
   state_code: string;
@@ -26,7 +27,7 @@ export function ElectionMap({ stateResults, onStateClick, selectedState }: Elect
   useEffect(() => {
     const loadSvg = async () => {
       try {
-        const response = await fetch('/images/us-map.svg');
+        const response = await fetch(assetUrl('/images/us-map.svg'));
         const svgText = await response.text();
         if (svgRef.current) {
           svgRef.current.innerHTML = svgText;

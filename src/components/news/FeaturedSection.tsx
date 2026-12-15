@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { TrendingUp, Flame } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { assetUrl } from '@/lib/assetUrl';
 import { ArticleCard } from './ArticleCard';
 import type { Article } from '@/lib/types';
 import { parseArticle, parseArticles } from '@/lib/types';
@@ -82,7 +83,7 @@ export function FeaturedSection() {
           ) : (
             <div className="frame-corners image-zoom relative flex min-h-[340px] flex-col justify-between overflow-hidden border border-border bg-card p-6 md:p-10">
               <img
-                src="/images/newsroom.jpg"
+                src={assetUrl('/images/newsroom.jpg')}
                 alt="Newsroom"
                 className="photo-monochrome absolute inset-0 h-full w-full object-cover opacity-30"
               />

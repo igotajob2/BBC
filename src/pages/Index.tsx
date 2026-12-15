@@ -19,6 +19,7 @@ import { WeatherWidget } from '@/components/news/WeatherWidget';
 import { NewsletterSignup } from '@/components/news/NewsletterSignup';
 import { supabase } from '@/integrations/supabase/client';
 import { EditorialHero } from '@/components/news/EditorialHero';
+import { assetUrl } from '@/lib/assetUrl';
 import type { Category } from '@/lib/types';
 
 const Index = () => {
@@ -92,7 +93,7 @@ const Index = () => {
           <section className="reveal-scroll relative my-10 overflow-hidden border border-border">
             <div className="image-zoom scan-line relative h-[300px] md:h-[400px]">
               <img
-                src="/images/city.jpg"
+                src={assetUrl('/images/city.jpg')}
                 alt="City at dusk"
                 className="photo-gold h-full w-full object-cover"
               />

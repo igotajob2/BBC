@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { LiveClock } from './LiveClock';
+import { assetUrl } from '@/lib/assetUrl';
 
 /**
  * The permanent editorial frontispiece. It stays useful with an empty database:
@@ -47,7 +48,7 @@ export function EditorialHero() {
           style={{ '--delay': '110ms' } as React.CSSProperties}
         >
           <img
-            src="/images/bbc-sign.jpg"
+            src={assetUrl('/images/bbc-sign.jpg')}
             alt="BBC signage"
             className="photo-gold absolute inset-0 h-full w-full object-contain p-5"
           />

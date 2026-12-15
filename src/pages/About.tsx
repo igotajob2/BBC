@@ -2,6 +2,7 @@ import { Helmet } from 'react-helmet-async';
 import { Layout } from '@/components/layout/Layout';
 import { Users, Globe, Award, Target } from 'lucide-react';
 import { useEditablePage } from '@/hooks/useEditablePage';
+import { assetUrl } from '@/lib/assetUrl';
 
 const iconMap: Record<string, typeof Target> = { Accuracy: Target, 'Global Reach': Globe, Diversity: Users, Excellence: Award };
 
@@ -50,7 +51,7 @@ const About = () => {
               className="reveal image-zoom relative h-56 overflow-hidden border border-secondary-foreground/15 md:h-80"
               style={{ '--delay': '100ms' } as React.CSSProperties}
             >
-              <img src="/images/world.jpg" alt="World coverage" className="photo-monochrome h-full w-full object-cover" />
+              <img src={assetUrl('/images/world.jpg')} alt="World coverage" className="photo-monochrome h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 to-transparent" />
               <p className="utility-label absolute bottom-4 left-4 !text-white/70">Reporting without borders</p>
             </div>
