@@ -16,22 +16,20 @@ truncate table
   public.polls,
   public.poll_votes,
   public.advertisements,
-  public.albums,
-  public.album_items,
-  public.departments,
   public.newspapers,
   public.newspaper_subscriptions,
   public.article_submissions,
   public.election_races,
   public.election_candidates,
   public.election_state_results,
-  public.admin_logs
+  public.admin_logs,
+  public.notification_subscriptions
 restart identity cascade;
 
 insert into public.categories (name, slug, description, display_order, icon, color)
 values
   ('World News', 'world-news', 'Reporting from across the world', 1, 'globe', '#d4af37'),
-  ('Daily News', 'daily-news', 'The day’s essential reporting', 2, 'newspaper', '#0a0a0a'),
+  ('Daily News', 'daily-news', 'The day''s essential reporting', 2, 'newspaper', '#0a0a0a'),
   ('Politics', 'politics', 'Power, policy and accountability', 3, 'landmark', '#0a0a0a'),
   ('Economy', 'economy', 'Markets, business and the cost of living', 4, 'chart', '#d4af37'),
   ('Climate and Weather', 'climate-and-weather', 'The changing planet', 5, 'cloud', '#d4af37'),
@@ -86,8 +84,8 @@ values
       {"name": "YouTube", "href": "#"},
       {"name": "Instagram", "href": "#"}
     ],
-    "copyrightText": "© 2026 BBC. All rights reserved.",
-    "tagline": "British Broadcasting Corporation — independent reporting from around the world."
+    "copyrightText": "Copyright 2026 BBC. All rights reserved.",
+    "tagline": "British Broadcasting Corporation - independent reporting from around the world."
   }'::jsonb),
   ('about', 'About BBC', '{
     "heroTitle": "About BBC",
@@ -112,3 +110,4 @@ commit;
 
 -- Articles are intentionally left empty: publish real reporting through the
 -- admin area rather than seeding invented news stories.
+
