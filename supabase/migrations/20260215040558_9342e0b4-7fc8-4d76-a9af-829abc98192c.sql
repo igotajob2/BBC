@@ -16,27 +16,30 @@ CREATE POLICY "Admins can manage banners" ON public.homepage_banners
     )
   );
 
--- Update RLS policies for albums to use new permission
-DROP POLICY IF EXISTS "Admins can manage albums" ON public.albums;
-CREATE POLICY "Admins can manage albums" ON public.albums
-  FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM user_permissions
-      WHERE user_permissions.user_id = auth.uid()
-      AND (user_permissions.is_super_admin = true OR user_permissions.can_manage_albums = true)
-    )
-  );
-
--- Update RLS for album_items
-DROP POLICY IF EXISTS "Admins can manage album items" ON public.album_items;
-CREATE POLICY "Admins can manage album items" ON public.album_items
-  FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM user_permissions
-      WHERE user_permissions.user_id = auth.uid()
-      AND (user_permissions.is_super_admin = true OR user_permissions.can_manage_albums = true)
-    )
-  );
+-- Update RLS policies for albums to use new permission (only if tables exist)
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema='public' AND table_name='albums') THEN
+    EXECUTE 'DROP POLICY IF EXISTS "Admins can manage albums" ON public.albums';
+    EXECUTE 'CREATE POLICY "Admins can manage albums" ON public.albums FOR ALL USING (
+      EXISTS (
+        SELECT 1 FROM user_permissions
+        WHERE user_permissions.user_id = auth.uid()
+        AND (user_permissions.is_super_admin = true OR user_permissions.can_manage_albums = true)
+      )
+    )';
+  END IF;
+  IF EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema='public' AND table_name='album_items') THEN
+    EXECUTE 'DROP POLICY IF EXISTS "Admins can manage album items" ON public.album_items';
+    EXECUTE 'CREATE POLICY "Admins can manage album items" ON public.album_items FOR ALL USING (
+      EXISTS (
+        SELECT 1 FROM user_permissions
+        WHERE user_permissions.user_id = auth.uid()
+        AND (user_permissions.is_super_admin = true OR user_permissions.can_manage_albums = true)
+      )
+    )';
+  END IF;
+END $$;
 
 -- Update RLS for editable_pages to use new permission
 DROP POLICY IF EXISTS "Admins can manage pages" ON public.editable_pages;
