@@ -1,0 +1,13 @@
+project_id = "pjsfkbmbaagllavvzlqu"
+
+[api]
+enabled = true
+
+[functions.create-staff-user]
+verify_jwt = false
+
+[functions.delete-user]
+verify_jwt = false
+
+[functions.setup-primary-admin]
+verify_jwt = false

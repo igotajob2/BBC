@@ -1,0 +1,51 @@
+# The Washington Post — News Site
+
+A news portal built with Vite, React, TypeScript, Tailwind CSS, shadcn-ui, and Supabase. It includes a public-facing site (top stories, categories, live news, articles, newspapers, opinion, albums, elections) and an admin area for managing content.
+
+## Run locally
+
+Requires Node.js 18+ and npm.
+
+```bash
+npm install
+cp .env.example .env    # then fill in your Supabase values
+npm run dev             # http://localhost:8080
+```
+
+Other commands:
+
+```bash
+npm run build     # production build
+npm run preview   # preview the production build
+npm run lint      # lint the codebase
+```
+
+## Live site (GitHub Pages)
+
+The site is deployed automatically to:
+
+**https://igotajob2.github.io/BBC/**
+
+Deployment is handled by `.github/workflows/deploy.yml`. Every push to `main` builds the app with the `/BBC/` base path and publishes it to GitHub Pages. You can also trigger it manually from the Actions tab ("Deploy to GitHub Pages" → "Run workflow").
+
+### One-time setup in GitHub
+
+1. **Set Pages source to GitHub Actions.** In the repo, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. (A push alone cannot change this setting.)
+2. **Add the Supabase secrets.** Go to **Settings → Secrets and variables → Actions → New repository secret** and add these three, using the values from your local `.env`:
+   - `VITE_SUPABASE_PROJECT_ID`
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY`
+
+   They are injected at build time because Vite bakes `import.meta.env.*` values into the bundle. Without them the site loads but cannot fetch articles or data from Supabase.
+3. Make sure `main` is the default branch (**Settings → Branches**). If the repo's default branch is `master`, either rename it to `main` or change the workflow trigger in `deploy.yml` to match.
+
+After that, every push to `main` goes live automatically. `.env` is git-ignored; `.env.example` documents the required variables.
+
+## Project structure
+
+- `src/pages` — public and admin routes
+- `src/components` — UI components (shadcn-ui plus site-specific ones)
+- `src/hooks` — auth, theme, and site-settings hooks
+- `src/integrations` — Supabase client
+- `public` — static assets
+- `.github/workflows/deploy.yml` — GitHub Pages deployment
