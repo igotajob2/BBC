@@ -10,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
 import type { Json } from '@/integrations/supabase/types';
+import { emailToUsername, isValidUsername, usernameToEmail } from '@/lib/adminAuth';
 import {
   Dialog,
   DialogContent,
@@ -74,8 +75,6 @@ interface UserPermission {
   can_manage_pages: boolean;
 }
 
-const SUPER_ADMIN_EMAIL = 'admin@ironsight.com';
-
 const permissionLabels: Record<string, string> = {
   can_manage_users: 'Manage Users',
   can_manage_articles: 'Manage Articles',
@@ -98,11 +97,10 @@ const AdminUsers = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
-  const [newUserEmail, setNewUserEmail] = useState('');
+  const [newUsername, setNewUsername] = useState('');
   const [newUserPassword, setNewUserPassword] = useState('');
-  const [newUserRole, setNewUserRole] = useState<AppRole>('editor');
+  const [newUserRole, setNewUserRole] = useState<AppRole>('admin');
   const [isCreating, setIsCreating] = useState(false);
-  const [selectedUserId, setSelectedUserId] = useState<string | null>(null);
   const { toast } = useToast();
   const { user, isSuperAdmin, hasPermission } = useAuth();
 
@@ -164,11 +162,20 @@ const AdminUsers = () => {
   };
 
   const handleCreateUser = async () => {
-    if (!newUserEmail || !newUserPassword) {
+    if (!newUsername || !newUserPassword) {
       toast({
         variant: 'destructive',
         title: 'Error',
-        description: 'Email and password are required.',
+        description: 'Username and password are required.',
+      });
+      return;
+    }
+
+    if (!isValidUsername(newUsername)) {
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Username must be 3-32 chars (letters, numbers, dot, underscore, hyphen).',
       });
       return;
     }
@@ -185,10 +192,10 @@ const AdminUsers = () => {
     setIsCreating(true);
 
     try {
-      // Use edge function to create user with proper permissions
       const { data, error } = await supabase.functions.invoke('create-staff-user', {
-        body: { 
-          email: newUserEmail, 
+        body: {
+          username: newUsername.trim().toLowerCase(),
+          email: usernameToEmail(newUsername),
           password: newUserPassword,
           role: newUserRole,
         },
@@ -215,16 +222,16 @@ const AdminUsers = () => {
       }
 
       await logAction('create_user', 'user', data?.userId, {
-        email: newUserEmail,
+        username: newUsername.trim().toLowerCase(),
         role: newUserRole,
       });
 
       toast({
         title: 'User Created',
-        description: `${newUserEmail} has been created with ${newUserRole} role.`,
+        description: `${newUsername.trim().toLowerCase()} has been created with ${newUserRole} role.`,
       });
 
-      setNewUserEmail('');
+      setNewUsername('');
       setNewUserPassword('');
       setNewUserRole('admin');
       setIsAddDialogOpen(false);
@@ -355,9 +362,10 @@ const AdminUsers = () => {
     }
   };
 
-  const filteredUsers = users.filter((u) =>
-    u.user_id.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredUsers = users.filter((u) => {
+    const uname = emailToUsername((u as any).email);
+    return u.user_id.toLowerCase().includes(searchTerm.toLowerCase()) || uname.includes(searchTerm.toLowerCase());
+  });
 
   if (!canManageUsers) {
     return (
@@ -410,13 +418,15 @@ const AdminUsers = () => {
                 </DialogHeader>
                 <div className="space-y-4 py-4">
                   <div>
-                    <label className="block text-sm font-medium mb-2">Email</label>
+                    <label className="block text-sm font-medium mb-2">Username</label>
                     <Input
-                      type="email"
-                      value={newUserEmail}
-                      onChange={(e) => setNewUserEmail(e.target.value)}
-                      placeholder="user@example.com"
+                      type="text"
+                      value={newUsername}
+                      onChange={(e) => setNewUsername(e.target.value)}
+                      placeholder="username"
+                      autoComplete="off"
                     />
+                    <p className="text-xs text-muted-foreground mt-1">Letters, numbers, dot, underscore, hyphen (3-32 chars).</p>
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-2">Password</label>
@@ -424,7 +434,7 @@ const AdminUsers = () => {
                       type="password"
                       value={newUserPassword}
                       onChange={(e) => setNewUserPassword(e.target.value)}
-                      placeholder="••••••••"
+                      placeholder="Set a password"
                     />
                   </div>
                   <div>
@@ -461,7 +471,7 @@ const AdminUsers = () => {
               <span>Primary Administrator</span>
             </div>
             <p className="text-sm text-muted-foreground mt-1">
-              As the primary admin ({SUPER_ADMIN_EMAIL}), you have full control over all users and permissions.
+              As the master admin, you have full control over all users and permissions.
             </p>
           </div>
         )}

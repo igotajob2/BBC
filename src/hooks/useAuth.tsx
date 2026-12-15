@@ -2,8 +2,6 @@ import { createContext, useContext, useEffect, useState, ReactNode } from 'react
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 
-const SUPER_ADMIN_EMAIL = 'admin@ironsight.com';
-
 interface UserPermissions {
   is_super_admin: boolean;
   can_manage_users: boolean;
@@ -82,11 +80,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const fetchPermissions = async (userId: string, email: string | undefined) => {
+  const fetchPermissions = async (userId: string, _email?: string | undefined) => {
     try {
-      // Check if this is the super admin by email
-      const isSuperAdminEmail = email === SUPER_ADMIN_EMAIL;
-
       const { data, error } = await supabase
         .from('user_permissions')
         .select('*')
@@ -98,43 +93,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       if (data) {
-        setPermissions({
-          is_super_admin: data.is_super_admin || isSuperAdminEmail,
-          can_manage_users: data.can_manage_users,
-          can_manage_articles: data.can_manage_articles,
-          can_manage_categories: data.can_manage_categories,
-          can_manage_advertisements: data.can_manage_advertisements,
-          can_manage_polls: data.can_manage_polls,
-          can_manage_newspapers: data.can_manage_newspapers,
-          can_manage_live_updates: data.can_manage_live_updates,
-          can_manage_submissions: data.can_manage_submissions,
-          can_view_logs: data.can_view_logs,
-          can_manage_settings: data.can_manage_settings,
-          can_manage_banners: data.can_manage_banners,
-          can_manage_albums: data.can_manage_albums,
-          can_manage_pages: data.can_manage_pages,
-        });
-        setIsSuperAdmin(data.is_super_admin || isSuperAdminEmail);
-      } else if (isSuperAdminEmail) {
-        // If super admin email but no permissions record, grant all
-        const superAdminPermissions: UserPermissions = {
-          is_super_admin: true,
-          can_manage_users: true,
-          can_manage_articles: true,
-          can_manage_categories: true,
-          can_manage_advertisements: true,
-          can_manage_polls: true,
-          can_manage_newspapers: true,
-          can_manage_live_updates: true,
-          can_manage_submissions: true,
-          can_view_logs: true,
-          can_manage_settings: true,
-          can_manage_banners: true,
-          can_manage_albums: true,
-          can_manage_pages: true,
+        const perms: UserPermissions = {
+          is_super_admin: !!data.is_super_admin,
+          can_manage_users: !!data.can_manage_users,
+          can_manage_articles: !!data.can_manage_articles,
+          can_manage_categories: !!data.can_manage_categories,
+          can_manage_advertisements: !!data.can_manage_advertisements,
+          can_manage_polls: !!data.can_manage_polls,
+          can_manage_newspapers: !!data.can_manage_newspapers,
+          can_manage_live_updates: !!data.can_manage_live_updates,
+          can_manage_submissions: !!data.can_manage_submissions,
+          can_view_logs: !!data.can_view_logs,
+          can_manage_settings: !!data.can_manage_settings,
+          can_manage_banners: !!data.can_manage_banners,
+          can_manage_albums: !!data.can_manage_albums,
+          can_manage_pages: !!data.can_manage_pages,
         };
-        setPermissions(superAdminPermissions);
-        setIsSuperAdmin(true);
+        setPermissions(perms);
+        setIsSuperAdmin(!!data.is_super_admin);
       } else {
         setPermissions(defaultPermissions);
         setIsSuperAdmin(false);
@@ -142,6 +118,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (err) {
       console.error('Error in fetchPermissions:', err);
       setPermissions(defaultPermissions);
+      setIsSuperAdmin(false);
     }
   };
 

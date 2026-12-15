@@ -1,15 +1,16 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { Lock, Mail, Eye, EyeOff, ArrowLeft, AlertCircle } from 'lucide-react';
+import { Lock, User, Eye, EyeOff, ArrowLeft, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
 import { z } from 'zod';
+import { isValidUsername, usernameToEmail } from '@/lib/adminAuth';
 
 const loginSchema = z.object({
-  email: z.string().email('Invalid email address'),
+  username: z.string().min(3, 'Username must be at least 3 characters').refine(isValidUsername, 'Username can use letters, numbers, dot, underscore, hyphen'),
   password: z.string().min(6, 'Password must be at least 6 characters'),
 });
 
@@ -18,7 +19,7 @@ const AdminLogin = () => {
   const [searchParams] = useSearchParams();
   const { signIn, signOut, isAdmin, user, isLoading: authLoading } = useAuth();
   const { toast } = useToast();
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -49,7 +50,7 @@ const AdminLogin = () => {
     e.preventDefault();
     setErrors({});
 
-    const result = loginSchema.safeParse({ email, password });
+    const result = loginSchema.safeParse({ username, password });
     if (!result.success) {
       const fieldErrors: Record<string, string> = {};
       result.error.errors.forEach((err) => {
@@ -63,20 +64,19 @@ const AdminLogin = () => {
 
     setIsLoading(true);
 
-    const { error } = await signIn(email, password);
+    const { error } = await signIn(usernameToEmail(username), password);
 
     if (error) {
       toast({
         variant: 'destructive',
         title: 'Login Failed',
-        description: error.message || 'Invalid credentials. Please try again.',
+        description: 'Invalid username or password.',
       });
       setIsLoading(false);
       return;
     }
 
     // The auth state change will handle the redirect
-    // Don't navigate here - let useEffect handle it after isAdmin updates
     setIsLoading(false);
   };
 
@@ -97,7 +97,6 @@ const AdminLogin = () => {
 
       <div className="min-h-screen bg-secondary flex items-center justify-center p-4">
         <div className="w-full max-w-md">
-          {/* Back to home */}
           <Link
             to="/"
             className="inline-flex items-center gap-2 text-secondary-foreground/70 hover:text-secondary-foreground mb-6 transition-colors"
@@ -107,20 +106,17 @@ const AdminLogin = () => {
           </Link>
 
           <div className="bg-card rounded-lg shadow-news-lg p-6 md:p-8">
-            {/* Logo */}
             <div className="text-center mb-6 md:mb-8">
               <h1 className="font-headline text-2xl md:text-3xl font-bold text-primary mb-2">BBC</h1>
               <p className="text-muted-foreground text-sm md:text-base">Admin Panel</p>
             </div>
 
-            {/* Lock icon */}
             <div className="flex justify-center mb-6 md:mb-8">
               <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-primary/10 flex items-center justify-center">
                 <Lock className="h-7 w-7 md:h-8 md:w-8 text-primary" />
               </div>
             </div>
 
-            {/* Unauthorized message */}
             {showUnauthorized && (
               <div className="bg-destructive/10 border border-destructive/30 rounded-lg p-4 mb-6">
                 <div className="flex items-start gap-3">
@@ -128,7 +124,7 @@ const AdminLogin = () => {
                   <div>
                     <p className="text-sm font-medium text-destructive">Access Denied</p>
                     <p className="text-xs text-muted-foreground mt-1">
-                      Your account doesn't have admin privileges. Contact the primary admin to request access.
+                      Your account doesn't have admin privileges. Contact the master admin to request access.
                     </p>
                     <Button
                       variant="ghost"
@@ -149,22 +145,23 @@ const AdminLogin = () => {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label htmlFor="email" className="block text-sm font-medium mb-2">
-                  Email Address
+                <label htmlFor="username" className="block text-sm font-medium mb-2">
+                  Username
                 </label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                   <Input
-                    id="email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@bbc.com"
-                    className={`pl-10 h-11 md:h-12 ${errors.email ? 'border-destructive' : ''}`}
+                    id="username"
+                    type="text"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="your-username"
+                    autoComplete="username"
+                    className={`pl-10 h-11 md:h-12 ${errors.username ? 'border-destructive' : ''}`}
                   />
                 </div>
-                {errors.email && (
-                  <p className="text-destructive text-sm mt-1">{errors.email}</p>
+                {errors.username && (
+                  <p className="text-destructive text-sm mt-1">{errors.username}</p>
                 )}
               </div>
 
@@ -179,7 +176,8 @@ const AdminLogin = () => {
                     type={showPassword ? 'text' : 'password'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
+                    placeholder="Enter password"
+                    autoComplete="current-password"
                     className={`pl-10 pr-10 h-11 md:h-12 ${errors.password ? 'border-destructive' : ''}`}
                   />
                   <button
@@ -202,7 +200,7 @@ const AdminLogin = () => {
 
             <div className="mt-6 text-center">
               <p className="text-xs text-muted-foreground">
-                Authorized administrators only. Contact the primary admin for access.
+                Authorized administrators only. Contact the master admin for access.
               </p>
             </div>
           </div>
