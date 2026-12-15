@@ -30,7 +30,7 @@ Deployment is handled by `.github/workflows/deploy.yml`. Every push to `main` bu
 
 ### One-time setup in GitHub
 
-1. **Set Pages source to GitHub Actions.** In the repo, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**. (A push alone cannot change this setting.)
+1. **Set Pages source to GitHub Actions.** In the repo, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**, then save. (A push alone cannot change this setting — the first workflow run failed solely because of this.) After changing it, re-run the failed workflow from the Actions tab.
 2. **Add the Supabase secrets.** Go to **Settings → Secrets and variables → Actions → New repository secret** and add these three, using the values from your local `.env`:
    - `VITE_SUPABASE_PROJECT_ID`
    - `VITE_SUPABASE_URL`
