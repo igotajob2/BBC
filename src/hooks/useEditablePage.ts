@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
+import { rebrandContent } from '@/lib/rebrand';
 
 export function useEditablePage<T = Record<string, unknown>>(pageKey: string, defaultContent: T) {
   const [content, setContent] = useState<T>(defaultContent);
@@ -16,7 +17,7 @@ export function useEditablePage<T = Record<string, unknown>>(pageKey: string, de
 
       if (error) throw error;
       if (data?.content) {
-        setContent({ ...defaultContent, ...(data.content as unknown as T) });
+        setContent(rebrandContent({ ...defaultContent, ...(data.content as unknown as T) }));
       }
     } catch (error) {
       console.error(`Error fetching ${pageKey} page:`, error);

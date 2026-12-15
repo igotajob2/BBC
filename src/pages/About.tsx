@@ -15,8 +15,8 @@ interface AboutContent {
 }
 
 const defaults: AboutContent = {
-  heroTitle: 'About The Washington Post',
-  heroDescription: 'The Washington Post is a leading news organization.',
+  heroTitle: 'About BBC',
+  heroDescription: 'BBC is a leading news organization.',
   storyTitle: 'Our Story',
   storyParagraphs: ['Founded with a vision to provide trustworthy news.'],
   stats: [{ label: 'Years of Excellence', value: '25+' }],
@@ -29,8 +29,8 @@ const About = () => {
   return (
     <>
       <Helmet>
-        <title>About Us - The Washington Post</title>
-        <meta name="description" content="Learn about The Washington Post." />
+        <title>About Us - BBC</title>
+        <meta name="description" content="Learn about BBC." />
         <link rel="canonical" href="/about" />
       </Helmet>
       <Layout showTicker={false}>
@@ -71,7 +71,7 @@ const About = () => {
               </div>
               <div className="relative">
                 <div className="aspect-[4/3] rounded-lg overflow-hidden bg-gradient-to-br from-primary/20 to-accent/40 flex items-center justify-center">
-                  <span className="font-headline text-6xl font-bold gold-text">WP</span>
+                  <span className="font-headline text-6xl font-bold gold-text">BBC</span>
                 </div>
               </div>
             </div>

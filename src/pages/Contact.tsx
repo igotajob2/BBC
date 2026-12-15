@@ -27,7 +27,7 @@ interface ContactContent {
 const defaults: ContactContent = {
   heroTitle: 'Contact Us',
   heroDescription: "Have a news tip, question, or feedback? We'd love to hear from you.",
-  contactInfo: [{ label: 'Email', value: 'contact@washingtonpost.com', href: 'mailto:contact@washingtonpost.com' }],
+  contactInfo: [{ label: 'Email', value: 'contact@bbc.com', href: 'mailto:contact@bbc.com' }],
 };
 
 const Contact = () => {
@@ -63,8 +63,8 @@ const Contact = () => {
   return (
     <>
       <Helmet>
-        <title>Contact Us - The Washington Post</title>
-        <meta name="description" content="Get in touch with The Washington Post." />
+        <title>Contact Us - BBC</title>
+        <meta name="description" content="Get in touch with BBC." />
         <link rel="canonical" href="/contact" />
       </Helmet>
       <Layout showTicker={false}>

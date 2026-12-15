@@ -115,7 +115,7 @@ export default function AlbumView() {
   return (
     <>
       <Helmet>
-        <title>{album.title} - The Washington Post</title>
+        <title>{album.title} - BBC</title>
         <meta name="description" content={album.description || `View ${album.title} album`} />
       </Helmet>
 

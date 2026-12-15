@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { Json } from '@/integrations/supabase/types';
+import { rebrandContent } from '@/lib/rebrand';
 
 export interface DesignSettings {
   primaryColor: string;
@@ -22,16 +23,17 @@ export interface MaintenanceSettings {
 }
 
 const defaultDesignSettings: DesignSettings = {
-  primaryColor: '#7c3aed',
+  primaryColor: '#b8860b',
   secondaryColor: '#0a0a0a',
-  accentColor: '#a855f7',
-  backgroundColor: '#faf5ff',
-  siteName: 'The Washington Post',
-  tagline: 'Your trusted source for breaking news',
+  accentColor: '#d4af37',
+  // Empty means the theme's own monochrome background stays in control.
+  backgroundColor: '',
+  siteName: 'BBC',
+  tagline: 'British Broadcasting Corporation',
   logoUrl: '',
-  headlineFont: 'Oswald',
+  headlineFont: 'Playfair Display',
   bodyFont: 'Source Sans 3',
-  style: 'modern',
+  style: 'classic',
 };
 
 const defaultMaintenanceSettings: MaintenanceSettings = {
@@ -55,9 +57,9 @@ export const useSiteSettings = () => {
 
       data?.forEach((setting) => {
         if (setting.key === 'design_system') {
-          setDesignSettings({ ...defaultDesignSettings, ...(setting.value as unknown as DesignSettings) });
+          setDesignSettings(rebrandContent({ ...defaultDesignSettings, ...(setting.value as unknown as DesignSettings) }));
         } else if (setting.key === 'maintenance_mode') {
-          setMaintenanceSettings({ ...defaultMaintenanceSettings, ...(setting.value as unknown as MaintenanceSettings) });
+          setMaintenanceSettings(rebrandContent({ ...defaultMaintenanceSettings, ...(setting.value as unknown as MaintenanceSettings) }));
         }
       });
     } catch (error) {
@@ -118,9 +120,9 @@ export const hexToHsl = (hex: string): string | null => {
   const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
   if (!result) return null;
 
-  let r = parseInt(result[1], 16) / 255;
-  let g = parseInt(result[2], 16) / 255;
-  let b = parseInt(result[3], 16) / 255;
+  const r = parseInt(result[1], 16) / 255;
+  const g = parseInt(result[2], 16) / 255;
+  const b = parseInt(result[3], 16) / 255;
 
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
@@ -147,35 +149,15 @@ export const hexToHsl = (hex: string): string | null => {
   return `${Math.round(h * 360)} ${Math.round(s * 100)}% ${Math.round(l * 100)}%`;
 };
 
-// Calculate perceived brightness (0-1) so text stays readable on any custom background
-const isLightColor = (hex: string): boolean => {
-  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-  if (!result) return true;
-  const [r, g, b] = [result[1], result[2], result[3]].map((value) => parseInt(value, 16) / 255);
-  return 0.299 * r + 0.587 * g + 0.114 * b > 0.5;
-};
-
-// Apply design settings to document
+// Apply design settings to document.
+// The palette is intentionally locked in index.css: black / white / gold only.
+// Stored colour values from the database are never written back to the root,
+// so an older project's purple settings cannot reintroduce a different brand.
 export const applyDesignSettings = (settings: DesignSettings) => {
   const root = document.documentElement;
 
-  const primaryHsl = hexToHsl(settings.primaryColor);
-  const accentHsl = hexToHsl(settings.accentColor);
-  const secondaryHsl = hexToHsl(settings.secondaryColor);
-  const backgroundHsl = hexToHsl(settings.backgroundColor);
-
-  if (primaryHsl) root.style.setProperty('--primary', primaryHsl);
-  if (accentHsl) root.style.setProperty('--accent', accentHsl);
-  if (secondaryHsl) root.style.setProperty('--secondary', secondaryHsl);
-  if (backgroundHsl) root.style.setProperty('--background', backgroundHsl);
-
-  // Keep foreground readable when a custom background is applied on top of a theme
-  if (isLightColor(settings.backgroundColor)) {
-    root.style.setProperty('--foreground', '270 20% 8%');
-    root.style.setProperty('--muted-foreground', '270 10% 40%');
-  } else {
-    root.style.setProperty('--foreground', '270 5% 95%');
-    root.style.setProperty('--muted-foreground', '270 10% 70%');
+  for (const variable of ['--primary', '--accent', '--secondary', '--background', '--foreground', '--muted-foreground']) {
+    root.style.removeProperty(variable);
   }
 
   // Apply fonts

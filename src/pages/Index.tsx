@@ -16,6 +16,7 @@ import { HomepageBanner } from '@/components/news/HomepageBanner';
 import { WeatherWidget } from '@/components/news/WeatherWidget';
 import { NewsletterSignup } from '@/components/news/NewsletterSignup';
 import { supabase } from '@/integrations/supabase/client';
+import { EditorialHero } from '@/components/news/EditorialHero';
 import type { Category } from '@/lib/types';
 
 const Index = () => {
@@ -43,16 +44,18 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>The Washington Post - Breaking News, World News & Multimedia</title>
-        <meta name="description" content="The Washington Post delivers breaking news, latest updates, and in-depth coverage of world events, politics, opinion, and more." />
+        <title>BBC - Breaking News, World News & Multimedia</title>
+        <meta name="description" content="BBC delivers breaking news, latest updates, and in-depth coverage of world events, politics, opinion, and more." />
         <meta name="keywords" content="news, breaking news, world news, politics, sports, environment" />
         <link rel="canonical" href="/" />
       </Helmet>
 
       <Layout>
         <div className="container">
+          <EditorialHero />
+
           <AdvertisementBanner position="home_top" />
-          
+
           <HomepageBanner />
           
           <LiveNewsSection />
@@ -69,17 +72,17 @@ const Index = () => {
             <FeaturedCategorySection 
               categorySlug="news" 
               icon="news" 
-              accentColor="bg-blue-600" 
+              accentColor="bg-gold"
             />
-            <FeaturedCategorySection 
-              categorySlug="features" 
-              icon="features" 
-              accentColor="bg-amber-500" 
+            <FeaturedCategorySection
+              categorySlug="features"
+              icon="features"
+              accentColor="bg-category-sports"
             />
-            <FeaturedCategorySection 
-              categorySlug="sponsors" 
-              icon="sponsors" 
-              accentColor="bg-emerald-500" 
+            <FeaturedCategorySection
+              categorySlug="sponsors"
+              icon="sponsors"
+              accentColor="bg-category-daily"
             />
           </div>
 

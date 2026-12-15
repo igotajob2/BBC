@@ -37,7 +37,7 @@ export function ArticleCard({ article, variant = 'default' }: ArticleCardProps) 
 
   if (variant === 'featured') {
     return (
-      <article className="group relative overflow-hidden rounded-xl bg-card shadow-news-md card-hover">
+      <article className="group relative overflow-hidden rounded-sm bg-card shadow-news-md card-hover">
         <a href={`/article/${article.slug}`} onClick={handleClick} className="block">
           <div className="relative aspect-[16/9] md:aspect-[16/10]">
             {article.image_url ? (
@@ -54,7 +54,7 @@ export function ArticleCard({ article, variant = 'default' }: ArticleCardProps) 
             
             {/* Breaking badge */}
             {article.is_breaking && (
-              <div className="absolute top-3 md:top-4 left-3 md:left-4 px-2 md:px-3 py-1 bg-breaking text-primary-foreground text-xs font-headline font-bold uppercase tracking-wider rounded shadow-breaking animate-pulse">
+              <div className="absolute top-3 md:top-4 left-3 md:left-4 px-2 md:px-3 py-1 bg-breaking text-primary-foreground text-xs font-headline font-bold uppercase tracking-wider rounded animate-pulse">
                 Breaking
               </div>
             )}
@@ -98,9 +98,9 @@ export function ArticleCard({ article, variant = 'default' }: ArticleCardProps) 
 
   if (variant === 'horizontal') {
     return (
-      <article className="group flex gap-4 bg-card rounded-lg overflow-hidden shadow-news-sm card-hover p-3">
+      <article className="group flex gap-4 bg-card rounded-sm overflow-hidden shadow-news-sm card-hover p-3">
         <a href={`/article/${article.slug}`} onClick={handleClick} className="shrink-0 w-28 md:w-32">
-          <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
+          <div className="relative aspect-[4/3] rounded-sm overflow-hidden">
             {article.image_url ? (
               <img
                 src={article.image_url}
@@ -174,7 +174,7 @@ export function ArticleCard({ article, variant = 'default' }: ArticleCardProps) 
           </div>
           {article.image_url && (
             <div className="shrink-0 w-32 md:w-40">
-              <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
+              <div className="relative aspect-[4/3] rounded-sm overflow-hidden">
                 <img
                   src={article.image_url}
                   alt={article.title}
@@ -210,7 +210,7 @@ export function ArticleCard({ article, variant = 'default' }: ArticleCardProps) 
 
   // Default variant - Enhanced
   return (
-    <article className="group bg-card rounded-xl overflow-hidden shadow-news-sm card-hover">
+    <article className="group bg-card rounded-sm overflow-hidden shadow-news-sm card-hover">
       <a href={`/article/${article.slug}`} onClick={handleClick}>
         <div className="relative aspect-[16/10]">
           {article.image_url ? (

@@ -201,7 +201,7 @@ const AdminNewspapers = () => {
       <!DOCTYPE html>
       <html>
         <head>
-          <title>${previewNewspaper?.title || 'The Washington Post'}</title>
+          <title>${previewNewspaper?.title || 'BBC'}</title>
           <style>
             * { margin: 0; padding: 0; box-sizing: border-box; }
             body { font-family: 'Times New Roman', Georgia, serif; max-width: 800px; margin: 0 auto; background: white; color: black; }
@@ -249,7 +249,7 @@ const AdminNewspapers = () => {
     <AdminGuard>
       <AdminLayout>
         <Helmet>
-          <title>Newspapers - WP Admin</title>
+          <title>Newspapers - BBC Admin</title>
         </Helmet>
 
         <div className="space-y-6">
@@ -445,12 +445,12 @@ const AdminNewspapers = () => {
                   <div className="text-xs tracking-[0.3em] uppercase">
                     {previewNewspaper && format(new Date(previewNewspaper.edition_date), 'EEEE, MMMM d, yyyy')}
                   </div>
-                  <h1 className="masthead text-5xl font-bold tracking-wider my-2 font-serif">THE WASHINGTON POST</h1>
+                  <h1 className="masthead text-5xl font-bold tracking-wider my-2 font-serif">BBC NEWS</h1>
                   <div className="text-sm">{previewNewspaper?.title}</div>
                   <div className="edition-info flex justify-between text-xs border-t border-black pt-2 mt-2">
-                    <span>VOL. CXXIII No. {Math.floor(Math.random() * 999) + 1}</span>
+                    <span>Edition No. {Math.floor(Math.random() * 999) + 1}</span>
                     <span>FREE EDITION</span>
-                    <span>Since 1851</span>
+                    <span>Since 1922</span>
                   </div>
                 </header>
 
@@ -502,7 +502,7 @@ const AdminNewspapers = () => {
 
                 {/* Footer */}
                 <footer className="footer text-center border-t-2 border-black pt-4 mt-6 text-xs">
-                  <p>© {new Date().getFullYear()} The Washington Post. All Rights Reserved.</p>
+                  <p>© {new Date().getFullYear()} BBC. All Rights Reserved.</p>
                 </footer>
               </div>
             </div>

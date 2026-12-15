@@ -124,7 +124,7 @@ export default function AdminBanners() {
 
   return (
     <AdminGuard>
-      <Helmet><title>Homepage Banners - WP Admin</title><meta name="robots" content="noindex, nofollow" /></Helmet>
+      <Helmet><title>Homepage Banners - BBC Admin</title><meta name="robots" content="noindex, nofollow" /></Helmet>
       <AdminLayout title="Homepage Banners">
         <div className="space-y-6">
           <div className="flex justify-between items-center">

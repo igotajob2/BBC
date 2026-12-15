@@ -216,7 +216,7 @@ const ArticlePage = () => {
   return (
     <>
       <Helmet>
-        <title>{article.title} - The Washington Post</title>
+        <title>{article.title} - BBC</title>
         <meta name="description" content={article.excerpt || article.title} />
         <meta property="og:title" content={article.title} />
         <meta property="og:description" content={article.excerpt || article.title} />

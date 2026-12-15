@@ -57,8 +57,8 @@ const OpinionEditorial = () => {
   return (
     <>
       <Helmet>
-        <title>Opinion & Editorial - The Washington Post</title>
-        <meta name="description" content="Read the latest opinion pieces, editorials, and commentary from The Washington Post." />
+        <title>Opinion & Editorial - BBC</title>
+        <meta name="description" content="Read the latest opinion pieces, editorials, and commentary from BBC." />
       </Helmet>
 
       <Layout>

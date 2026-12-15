@@ -103,8 +103,8 @@ const LiveNews = () => {
   return (
     <>
       <Helmet>
-        <title>Live News - The Washington Post</title>
-        <meta name="description" content="Real-time news updates and live coverage from The Washington Post" />
+        <title>Live News - BBC</title>
+        <meta name="description" content="Real-time news updates and live coverage from BBC" />
       </Helmet>
 
       <Layout>

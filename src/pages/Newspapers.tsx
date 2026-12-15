@@ -34,8 +34,8 @@ const Newspapers = () => {
   return (
     <>
       <Helmet>
-        <title>Newspapers - The Washington Post Digital Editions</title>
-        <meta name="description" content="Browse and download The Washington Post newspaper editions in digital format" />
+        <title>Newspapers - BBC Digital Editions</title>
+        <meta name="description" content="Browse and download BBC newspaper editions in digital format" />
       </Helmet>
 
       <Layout>
@@ -79,7 +79,7 @@ const Newspapers = () => {
                       <div className="text-[10px] md:text-xs tracking-[0.3em] uppercase text-gray-500 mb-2">
                         {format(new Date(featuredPaper.edition_date), 'EEEE, MMMM d, yyyy')}
                       </div>
-                      <div className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-black mb-1">THE WASHINGTON POST</div>
+                      <div className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-black mb-1">BBC NEWS</div>
                       <div className="text-sm md:text-base text-gray-600 mb-4">{featuredPaper.title}</div>
                       
                       {featuredPaper.headline && (
@@ -161,7 +161,7 @@ const Newspapers = () => {
                           <div className="text-[8px] md:text-[10px] tracking-[0.2em] uppercase text-gray-500 mb-2">
                             {format(new Date(newspaper.edition_date), 'EEE, MMM d')}
                           </div>
-                          <div className="font-serif text-2xl md:text-3xl font-bold text-black mb-1">WP</div>
+                          <div className="font-serif text-2xl md:text-3xl font-bold text-black mb-1">BBC</div>
                           <div className="text-[10px] md:text-xs text-gray-600">{newspaper.title}</div>
                           
                           {newspaper.headline && (

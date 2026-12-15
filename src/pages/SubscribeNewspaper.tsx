@@ -127,7 +127,7 @@ export default function SubscribeNewspaper() {
     return (
       <Layout>
         <Helmet>
-          <title>Subscription Confirmed - The Washington Post</title>
+          <title>Subscription Confirmed - BBC</title>
         </Helmet>
         <div className="container mx-auto px-4 py-16 max-w-lg text-center">
           <div className="p-4 bg-primary/10 rounded-full w-fit mx-auto mb-6">
@@ -135,7 +135,7 @@ export default function SubscribeNewspaper() {
           </div>
           <h1 className="font-headline text-3xl font-bold mb-3">Subscription Order Received!</h1>
           <p className="text-muted-foreground mb-6">
-            Thank you for subscribing to The Washington Post. Our team will review your order and reach out to confirm delivery details.
+            Thank you for subscribing to BBC. Our team will review your order and reach out to confirm delivery details.
           </p>
           <div className="flex gap-3 justify-center">
             <Button onClick={() => navigate('/newspapers')}>Browse Editions</Button>
@@ -149,8 +149,8 @@ export default function SubscribeNewspaper() {
   return (
     <Layout>
       <Helmet>
-        <title>Subscribe to The Washington Post - Newspaper Delivery</title>
-        <meta name="description" content="Subscribe to The Washington Post newspaper. Choose from daily, weekend, or full access plans with print or digital delivery." />
+        <title>Subscribe to BBC - Newspaper Delivery</title>
+        <meta name="description" content="Subscribe to BBC newspaper. Choose from daily, weekend, or full access plans with print or digital delivery." />
       </Helmet>
 
       <div className="container mx-auto px-4 py-8 max-w-4xl">
@@ -160,7 +160,7 @@ export default function SubscribeNewspaper() {
           </div>
           <h1 className="font-headline text-3xl md:text-4xl font-bold mb-2">Subscribe to Our Newspaper</h1>
           <p className="text-muted-foreground max-w-xl mx-auto">
-            Get The Washington Post delivered to you. Choose your preferred plan, edition, and delivery method.
+            Get BBC delivered to you. Choose your preferred plan, edition, and delivery method.
           </p>
         </div>
 

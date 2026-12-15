@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold ring-offset-background transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 font-body",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-sm font-semibold ring-offset-background transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 font-body",
   {
     variants: {
       variant: {
@@ -16,10 +16,10 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         // News specific variants
-        breaking: "bg-breaking text-primary-foreground hover:bg-breaking/90 shadow-breaking animate-pulse font-headline uppercase tracking-wider",
-        live: "bg-live text-primary-foreground hover:bg-live/90 font-headline uppercase tracking-wider",
-        nav: "bg-transparent text-foreground hover:text-primary hover:bg-transparent font-headline uppercase tracking-wide",
-        navActive: "bg-primary text-primary-foreground font-headline uppercase tracking-wide",
+        breaking: "bg-breaking text-black hover:bg-gold-bright font-mono text-[10px] uppercase tracking-[0.2em]",
+        live: "bg-live text-black hover:bg-gold-bright font-mono text-[10px] uppercase tracking-[0.2em]",
+        nav: "bg-transparent text-foreground/70 hover:text-gold hover:bg-transparent font-mono uppercase tracking-wider",
+        navActive: "bg-primary text-primary-foreground font-mono uppercase tracking-wider",
         admin: "bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground",
       },
       size: {

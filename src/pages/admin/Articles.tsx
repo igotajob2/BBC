@@ -161,7 +161,7 @@ const AdminArticles = () => {
   return (
     <AdminGuard>
       <Helmet>
-        <title>Articles - WP Admin</title>
+        <title>Articles - BBC Admin</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 

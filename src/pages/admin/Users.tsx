@@ -376,7 +376,7 @@ const AdminUsers = () => {
   return (
     <AdminGuard>
       <Helmet>
-        <title>User Management - WP Admin</title>
+        <title>User Management - BBC Admin</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 

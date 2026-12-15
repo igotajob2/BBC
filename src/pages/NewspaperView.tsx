@@ -162,7 +162,7 @@ const NewspaperView = () => {
   return (
     <>
       <Helmet>
-        <title>{newspaper.title} - The Washington Post</title>
+        <title>{newspaper.title} - BBC</title>
         <meta name="description" content={newspaper.headline || `${newspaper.title} newspaper edition`} />
         <style>{`
           @media print {
@@ -211,12 +211,12 @@ const NewspaperView = () => {
               <div className="text-[10px] md:text-xs tracking-[0.3em] uppercase mb-2">
                 {format(new Date(newspaper.edition_date), 'EEEE, MMMM d, yyyy')}
               </div>
-              <h1 className="font-serif text-4xl md:text-6xl font-bold tracking-tight mb-2">THE WASHINGTON POST</h1>
+              <h1 className="font-serif text-4xl md:text-6xl font-bold tracking-tight mb-2">BBC NEWS</h1>
               <div className="text-xs md:text-sm tracking-wide uppercase">{newspaper.title}</div>
               <div className="border-t border-black mt-3 md:mt-4 pt-2 flex justify-between text-[10px] md:text-xs">
-                <span>VOL. CXXIII No. {Math.floor(Math.random() * 999) + 1}</span>
+                <span>Edition No. {Math.floor(Math.random() * 999) + 1}</span>
                 <span>DIGITAL EDITION</span>
-                <span>Since 1851</span>
+                <span>Since 1922</span>
               </div>
             </header>
 
@@ -257,7 +257,7 @@ const NewspaperView = () => {
                                 className="w-full grayscale rounded"
                                 crossOrigin="anonymous"
                               />
-                              <p className="text-[10px] md:text-xs italic text-center mt-1">Photo: The Washington Post</p>
+                              <p className="text-[10px] md:text-xs italic text-center mt-1">Photo: BBC</p>
                             </div>
                           )}
                           {article.excerpt && (
@@ -320,8 +320,8 @@ const NewspaperView = () => {
 
             {/* Footer */}
             <footer className="border-t-2 border-black p-3 md:p-4 text-center text-[10px] md:text-xs bg-gray-50">
-              <p>© {new Date().getFullYear()} The Washington Post. All Rights Reserved.</p>
-              <p className="mt-1">Digital Edition • Visit washingtonpost.com for more</p>
+              <p>© {new Date().getFullYear()} BBC. All Rights Reserved.</p>
+              <p className="mt-1">Digital Edition • Visit bbc.com for more</p>
             </footer>
           </div>
         </div>

@@ -101,7 +101,7 @@ const AdminSignup = () => {
   return (
     <>
       <Helmet>
-        <title>Admin Signup - The Washington Post</title>
+        <title>Admin Signup - BBC</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
@@ -119,7 +119,7 @@ const AdminSignup = () => {
           <div className="bg-card rounded-lg shadow-news-lg p-6 md:p-8">
             {/* Logo */}
             <div className="text-center mb-6 md:mb-8">
-              <h1 className="font-headline text-2xl md:text-3xl font-bold text-primary mb-2">Washington Post</h1>
+              <h1 className="font-headline text-2xl md:text-3xl font-bold text-primary mb-2">BBC</h1>
               <p className="text-muted-foreground text-sm md:text-base">Create Admin Account</p>
             </div>
 

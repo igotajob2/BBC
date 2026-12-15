@@ -91,7 +91,7 @@ const AdminLogin = () => {
   return (
     <>
       <Helmet>
-        <title>Admin Login - The Washington Post</title>
+        <title>Admin Login - BBC</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
@@ -109,7 +109,7 @@ const AdminLogin = () => {
           <div className="bg-card rounded-lg shadow-news-lg p-6 md:p-8">
             {/* Logo */}
             <div className="text-center mb-6 md:mb-8">
-              <h1 className="font-headline text-2xl md:text-3xl font-bold text-primary mb-2">Washington Post</h1>
+              <h1 className="font-headline text-2xl md:text-3xl font-bold text-primary mb-2">BBC</h1>
               <p className="text-muted-foreground text-sm md:text-base">Admin Panel</p>
             </div>
 
@@ -159,7 +159,7 @@ const AdminLogin = () => {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@washingtonpost.com"
+                    placeholder="admin@bbc.com"
                     className={`pl-10 h-11 md:h-12 ${errors.email ? 'border-destructive' : ''}`}
                   />
                 </div>

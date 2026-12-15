@@ -214,7 +214,7 @@ const AdminPolls = () => {
     <AdminGuard>
       <AdminLayout>
         <Helmet>
-          <title>Polls - WP Admin</title>
+          <title>Polls - BBC Admin</title>
         </Helmet>
 
         <div className="space-y-6">

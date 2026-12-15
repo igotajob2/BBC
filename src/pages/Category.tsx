@@ -78,8 +78,8 @@ const CategoryPage = () => {
   return (
     <>
       <Helmet>
-        <title>{category.name} News - The Washington Post</title>
-        <meta name="description" content={category.description || `Latest ${category.name} news and updates from The Washington Post.`} />
+        <title>{category.name} News - BBC</title>
+        <meta name="description" content={category.description || `Latest ${category.name} news and updates from BBC.`} />
         <link rel="canonical" href={`/category/${category.slug}`} />
       </Helmet>
 

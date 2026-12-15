@@ -105,7 +105,7 @@ export default function PageEditor() {
   return (
     <AdminGuard>
       <Helmet>
-        <title>Page Editor - WP Admin</title>
+        <title>Page Editor - BBC Admin</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <AdminLayout title="Page Editor">

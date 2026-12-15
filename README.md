@@ -1,6 +1,17 @@
-# The Washington Post — News Site
+# BBC — News Site
 
-A news portal built with Vite, React, TypeScript, Tailwind CSS, shadcn-ui, and Supabase. It includes a public-facing site (top stories, categories, live news, articles, newspapers, opinion, albums, elections) and an admin area for managing content.
+**BBC — British Broadcasting Corporation.** A news portal built with Vite, React, TypeScript, Tailwind CSS, shadcn-ui, and Supabase. It includes a public-facing site (top stories, categories, live news, articles, newspapers, opinion, albums, elections) and an admin area for managing content.
+
+## Design system
+
+The interface is an editorial black / white / gold system:
+
+- **Palette:** near-black and near-white surfaces with a single gold signal (`--gold`). No other brand colours are used.
+- **Type:** Playfair Display for editorial headlines, Source Sans 3 for reading copy, IBM Plex Mono for utility labels and navigation.
+- **Shape:** hairline rules, square corners, framed panels, and generous negative space.
+- **Motion:** one entrance per container, a drawn gold rule, an inverted live ticker, gold-hover rules, and a keyed page transition. All motion collapses under `prefers-reduced-motion`.
+
+The palette is locked in `src/index.css`; design settings stored in Supabase can change typography and content copy but cannot reintroduce an older colour scheme.
 
 ## Run locally
 

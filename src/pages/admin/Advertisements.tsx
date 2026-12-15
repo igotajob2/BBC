@@ -183,7 +183,7 @@ export default function Advertisements() {
   return (
     <AdminGuard>
       <Helmet>
-        <title>Advertisements - WP Admin</title>
+        <title>Advertisements - BBC Admin</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <AdminLayout title="Advertisements">

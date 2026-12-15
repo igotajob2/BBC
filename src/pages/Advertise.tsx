@@ -61,15 +61,15 @@ export default function Advertise() {
   return (
     <Layout>
       <Helmet>
-        <title>Advertise With The Washington Post</title>
-        <meta name="description" content="Partner with The Washington Post to reach millions of engaged viewers worldwide." />
+        <title>Advertise With BBC</title>
+        <meta name="description" content="Partner with BBC to reach millions of engaged viewers worldwide." />
       </Helmet>
 
       <div className="container py-12">
         {/* Hero Section */}
         <div className="text-center mb-12">
           <h1 className="font-headline text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Advertise With The Washington Post
+            Advertise With BBC
           </h1>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Connect your brand with millions of engaged viewers across the globe. 
@@ -128,9 +128,9 @@ export default function Advertise() {
               will create a custom proposal tailored to your goals.
             </p>
             <div className="space-y-4 text-muted-foreground">
-              <p><strong className="text-foreground">Email:</strong> advertising@washingtonpost.com</p>
+              <p><strong className="text-foreground">Email:</strong> advertising@bbc.com</p>
               <p><strong className="text-foreground">Phone:</strong> +1 (555) 123-4567</p>
-              <p><strong className="text-foreground">Address:</strong> Washington Post Tower, Washington D.C.</p>
+              <p><strong className="text-foreground">Address:</strong> BBC Tower, Washington D.C.</p>
             </div>
           </div>
 

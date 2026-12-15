@@ -59,7 +59,7 @@ const ArticleEditor = () => {
     video_url: '',
     attachments: [],
     category_id: '',
-    author_name: 'WP Staff',
+    author_name: 'BBC Staff',
     is_published: false,
     is_breaking: false,
     is_featured: false,
@@ -104,7 +104,7 @@ const ArticleEditor = () => {
             video_url: data.video_url || '',
             attachments: data.attachments || [],
             category_id: data.category_id || '',
-            author_name: data.author_name || 'WP Staff',
+            author_name: data.author_name || 'BBC Staff',
             is_published: data.is_published,
             is_breaking: data.is_breaking,
             is_featured: data.is_featured,
@@ -331,7 +331,7 @@ const ArticleEditor = () => {
   return (
     <AdminGuard>
       <Helmet>
-        <title>{isNew ? 'New Article' : 'Edit Article'} - WP Admin</title>
+        <title>{isNew ? 'New Article' : 'Edit Article'} - BBC Admin</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 

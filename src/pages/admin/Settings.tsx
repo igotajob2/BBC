@@ -61,7 +61,7 @@ const AdminSettings = () => {
   return (
     <AdminGuard>
       <Helmet>
-        <title>Settings - Washington Post Admin</title>
+        <title>Settings - BBC Admin</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 

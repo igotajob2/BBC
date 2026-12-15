@@ -4,7 +4,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { ArticleCard } from './ArticleCard';
 import type { Article } from '@/lib/types';
 import { parseArticle, parseArticles } from '@/lib/types';
-import { cn } from '@/lib/utils';
 
 export function FeaturedSection() {
   const [featuredArticle, setFeaturedArticle] = useState<Article | null>(null);
@@ -13,7 +12,6 @@ export function FeaturedSection() {
 
   useEffect(() => {
     const fetchArticles = async () => {
-      // Fetch featured article
       const { data: featured } = await supabase
         .from('articles')
         .select('*, categories(*)')
@@ -23,23 +21,19 @@ export function FeaturedSection() {
         .limit(1)
         .maybeSingle();
 
-      if (featured) {
-        setFeaturedArticle(parseArticle(featured));
-      }
+      if (featured) setFeaturedArticle(parseArticle(featured));
 
-      // Fetch latest articles (excluding featured)
-      const { data: latest } = await supabase
+      let latestQuery = supabase
         .from('articles')
         .select('*, categories(*)')
         .eq('is_published', true)
-        .neq('id', featured?.id || '')
         .order('published_at', { ascending: false })
         .limit(4);
 
-      if (latest) {
-        setLatestArticles(parseArticles(latest));
-      }
+      if (featured?.id) latestQuery = latestQuery.neq('id', featured.id);
+      const { data: latest } = await latestQuery;
 
+      if (latest) setLatestArticles(parseArticles(latest));
       setIsLoading(false);
     };
 
@@ -48,13 +42,11 @@ export function FeaturedSection() {
 
   if (isLoading) {
     return (
-      <section className="py-8">
+      <section className="py-10" aria-busy="true">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 bg-muted animate-pulse rounded-xl aspect-[16/9]" />
-          <div className="space-y-4">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="bg-muted animate-pulse rounded-xl h-24" />
-            ))}
+          <div className="lg:col-span-2 h-[340px] bg-muted animate-pulse rounded-sm" />
+          <div className="space-y-3">
+            {[1, 2, 3].map(i => <div key={i} className="h-24 bg-muted animate-pulse rounded-sm" />)}
           </div>
         </div>
       </section>
@@ -62,60 +54,62 @@ export function FeaturedSection() {
   }
 
   return (
-    <section className="py-6 md:py-8">
-      {/* Enhanced Section Header */}
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center gap-3">
-          <div className="relative">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-primary">
-              <TrendingUp className="h-5 w-5 text-primary-foreground" />
-            </div>
-            <div className="absolute -top-1 -right-1 w-3 h-3 bg-breaking rounded-full animate-pulse" />
-          </div>
+    <section className="py-10 md:py-14">
+      {/* Header is the single lead of this section. */}
+      <div className="reveal mb-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="font-headline text-2xl md:text-3xl font-bold">
+            <p className="utility-label mb-3">01 / Lead coverage</p>
+            <h2 className="font-headline text-4xl md:text-5xl lg:text-6xl leading-none tracking-tight">
               Top Stories
             </h2>
-            <p className="text-sm text-muted-foreground">Breaking news and featured articles</p>
+            <div className="rule-draw mt-5 h-px w-24 bg-gold" />
           </div>
-        </div>
-        <div className="hidden md:flex items-center gap-2 text-sm text-muted-foreground">
-          <Flame className="h-4 w-4 text-breaking" />
-          <span>Trending Now</span>
+          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+            <Flame className="h-3.5 w-3.5 text-gold" />
+            <span>Trending now</span>
+          </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
-        {/* Featured article */}
+      {/* Grid arrives with the section, not item by item. */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 reveal" style={{ '--delay': '90ms' } as React.CSSProperties}>
         <div className="lg:col-span-2">
           {featuredArticle ? (
             <ArticleCard article={featuredArticle} variant="featured" />
           ) : latestArticles[0] ? (
             <ArticleCard article={latestArticles[0]} variant="featured" />
           ) : (
-            <div className="bg-card rounded-xl aspect-[16/9] flex items-center justify-center shadow-news-sm">
-              <div className="text-center">
-                <TrendingUp className="h-12 w-12 text-muted-foreground mx-auto mb-3" />
-                <p className="text-muted-foreground">No featured articles yet</p>
+            <div className="frame-corners flex min-h-[340px] flex-col justify-between border border-border bg-card p-6 md:p-10">
+              <div className="flex items-center justify-between">
+                <span className="utility-label">Lead story</span>
+                <TrendingUp className="h-5 w-5 text-gold" />
+              </div>
+              <div>
+                <p className="font-headline text-3xl md:text-4xl leading-tight max-w-xl">
+                  The reporting you need, as it happens.
+                </p>
+                <p className="utility-label mt-5">No featured articles yet</p>
               </div>
             </div>
           )}
         </div>
 
-        {/* Latest articles sidebar */}
         <div className="space-y-3">
-          <div className="flex items-center gap-2 mb-4 pb-2 border-b border-border">
-            <span className="text-sm font-semibold uppercase tracking-wider text-primary">Latest</span>
-            <div className="flex-1 h-px bg-gradient-to-r from-primary/20 to-transparent" />
+          <div className="flex items-center gap-3 pb-3 border-b border-border">
+            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-gold">Latest</span>
+            <div className="h-px flex-1 bg-gradient-to-r from-gold/40 to-transparent" />
           </div>
-          {(featuredArticle ? latestArticles : latestArticles.slice(1)).slice(0, 4).map((article, index) => (
-            <div key={article.id} className="relative">
-              {index === 0 && (
-                <div className="absolute -left-2 top-0 bottom-0 w-1 rounded-full bg-gradient-to-b from-primary to-accent" />
-              )}
-              <ArticleCard article={article} variant="horizontal" />
+          {latestArticles.length > 0 ? (
+            (featuredArticle ? latestArticles : latestArticles.slice(1)).slice(0, 4).map(article => (
+              <ArticleCard key={article.id} article={article} variant="horizontal" />
+            ))
+          ) : (
+            <div className="border border-border p-5">
+              <p className="utility-label">No updates yet</p>
+              <p className="text-sm text-muted-foreground mt-2">New stories will appear here as they are published.</p>
             </div>
-          ))}
+          )}
         </div>
       </div>
     </section>

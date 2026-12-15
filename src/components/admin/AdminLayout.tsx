@@ -95,7 +95,7 @@ export function AdminLayout({ children, title }: AdminLayoutProps) {
       {/* Mobile header */}
       <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-sidebar border-b border-sidebar-border z-50 flex items-center justify-between px-4">
         <Link to="/admin/dashboard" className="font-headline text-xl font-bold text-sidebar-primary">
-          WP Admin
+          BBC Admin
         </Link>
         <Button
           variant="ghost"
@@ -118,7 +118,7 @@ export function AdminLayout({ children, title }: AdminLayoutProps) {
           {/* Logo */}
           <div className="p-6 border-b border-sidebar-border hidden lg:block">
             <Link to="/admin/dashboard" className="font-headline text-2xl font-bold text-sidebar-primary">
-              WP Admin
+              BBC Admin
             </Link>
             {isSuperAdmin && (
               <p className="text-xs text-sidebar-foreground/60 mt-1">Primary Admin</p>

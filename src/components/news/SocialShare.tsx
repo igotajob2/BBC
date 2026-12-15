@@ -17,25 +17,25 @@ export function SocialShare({ title, url }: SocialShareProps) {
       name: 'Facebook',
       icon: Facebook,
       href: DISCORD_LINK,
-      color: 'hover:bg-[#1877F2] hover:text-white',
+      color: 'border border-border hover:border-gold hover:text-gold',
     },
     {
       name: 'Twitter',
       icon: Twitter,
       href: DISCORD_LINK,
-      color: 'hover:bg-[#1DA1F2] hover:text-white',
+      color: 'border border-border hover:border-gold hover:text-gold',
     },
     {
       name: 'LinkedIn',
       icon: Linkedin,
       href: DISCORD_LINK,
-      color: 'hover:bg-[#0A66C2] hover:text-white',
+      color: 'border border-border hover:border-gold hover:text-gold',
     },
     {
       name: 'WhatsApp',
       icon: MessageCircle,
       href: DISCORD_LINK,
-      color: 'hover:bg-[#25D366] hover:text-white',
+      color: 'border border-border hover:border-gold hover:text-gold',
     },
   ];
 

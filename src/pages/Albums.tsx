@@ -106,7 +106,7 @@ export default function Albums() {
   return (
     <>
       <Helmet>
-        <title>Photo & Video Albums - The Washington Post</title>
+        <title>Photo & Video Albums - BBC</title>
         <meta name="description" content="Browse photo and video albums from various departments" />
       </Helmet>
 

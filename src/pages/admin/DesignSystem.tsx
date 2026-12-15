@@ -14,8 +14,8 @@ import { useSiteSettings, applyDesignSettings, DesignSettings } from '@/hooks/us
 import { supabase } from '@/integrations/supabase/client';
 
 const availableFonts = [
-  { value: 'Oswald', label: 'Oswald', type: 'headline' },
   { value: 'Playfair Display', label: 'Playfair Display', type: 'headline' },
+  { value: 'Oswald', label: 'Oswald', type: 'headline' },
   { value: 'Roboto Slab', label: 'Roboto Slab', type: 'headline' },
   { value: 'Montserrat', label: 'Montserrat', type: 'headline' },
   { value: 'Bebas Neue', label: 'Bebas Neue', type: 'headline' },
@@ -27,7 +27,7 @@ const availableFonts = [
 ];
 
 const stylePresets = [
-  { value: 'modern', label: 'Modern', description: 'Clean lines, purple accents, minimalist approach' },
+  { value: 'modern', label: 'Editorial', description: 'Monochrome structure with a single gold signal' },
   { value: 'classic', label: 'Classic', description: 'Traditional news aesthetic with serif fonts' },
   { value: 'minimal', label: 'Minimal', description: 'Ultra-clean with lots of whitespace' },
   { value: 'bold', label: 'Bold', description: 'High contrast, impactful headlines' },
@@ -61,16 +61,16 @@ const AdminDesignSystem = () => {
 
   const handleReset = async () => {
     const defaultSettings: DesignSettings = {
-      primaryColor: '#7c3aed',
+      primaryColor: '#b8860b',
       secondaryColor: '#0a0a0a',
-      accentColor: '#a855f7',
-      backgroundColor: '#faf5ff',
-      siteName: 'The Washington Post',
-      tagline: 'Your trusted source for breaking news',
+      accentColor: '#d4af37',
+      backgroundColor: '',
+      siteName: 'BBC',
+      tagline: 'British Broadcasting Corporation',
       logoUrl: '',
-      headlineFont: 'Oswald',
+      headlineFont: 'Playfair Display',
       bodyFont: 'Source Sans 3',
-      style: 'modern',
+      style: 'classic',
     };
     setSettings(defaultSettings);
     setLogoPreview('');
@@ -113,11 +113,11 @@ const AdminDesignSystem = () => {
   const applyStylePreset = (style: string) => {
     const presets: Record<string, Partial<DesignSettings>> = {
       modern: {
-        primaryColor: '#7c3aed',
+        primaryColor: '#b8860b',
         secondaryColor: '#0a0a0a',
-        accentColor: '#a855f7',
-        backgroundColor: '#faf5ff',
-        headlineFont: 'Oswald',
+        accentColor: '#d4af37',
+        backgroundColor: '',
+        headlineFont: 'Playfair Display',
         bodyFont: 'Source Sans 3',
       },
       classic: {
@@ -166,7 +166,7 @@ const AdminDesignSystem = () => {
   return (
     <AdminGuard>
       <Helmet>
-        <title>Design System - WP Admin</title>
+        <title>Design System - BBC Admin</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
@@ -224,7 +224,7 @@ const AdminDesignSystem = () => {
                         <Input
                           value={settings.primaryColor}
                           onChange={(e) => setSettings(prev => ({ ...prev, primaryColor: e.target.value }))}
-                          placeholder="#7c3aed"
+                          placeholder="#b8860b"
                           className="flex-1"
                         />
                       </div>
@@ -264,7 +264,7 @@ const AdminDesignSystem = () => {
                         <Input
                           value={settings.accentColor}
                           onChange={(e) => setSettings(prev => ({ ...prev, accentColor: e.target.value }))}
-                          placeholder="#a855f7"
+                          placeholder="#d4af37"
                           className="flex-1"
                         />
                       </div>
@@ -284,7 +284,7 @@ const AdminDesignSystem = () => {
                         <Input
                           value={settings.backgroundColor}
                           onChange={(e) => setSettings(prev => ({ ...prev, backgroundColor: e.target.value }))}
-                          placeholder="#faf5ff"
+                          placeholder="#050505"
                           className="flex-1"
                         />
                       </div>
@@ -414,7 +414,7 @@ const AdminDesignSystem = () => {
                         id="siteName"
                         value={settings.siteName}
                         onChange={(e) => setSettings(prev => ({ ...prev, siteName: e.target.value }))}
-                        placeholder="The Washington Post"
+                        placeholder="BBC"
                       />
                       <p className="text-xs text-muted-foreground">Displayed in the header and browser tab</p>
                     </div>

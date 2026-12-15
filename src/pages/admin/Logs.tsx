@@ -98,7 +98,7 @@ const AdminLogs = () => {
   return (
     <AdminGuard>
       <Helmet>
-        <title>Activity Logs - WP Admin</title>
+        <title>Activity Logs - BBC Admin</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 

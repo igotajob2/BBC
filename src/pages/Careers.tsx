@@ -29,8 +29,8 @@ export default function Careers() {
   return (
     <Layout>
       <Helmet>
-        <title>Careers - The Washington Post</title>
-        <meta name="description" content="Join The Washington Post team." />
+        <title>Careers - BBC</title>
+        <meta name="description" content="Join BBC team." />
       </Helmet>
       <div className="container py-12">
         <div className="text-center mb-12">

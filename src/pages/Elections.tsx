@@ -117,7 +117,7 @@ export default function Elections() {
   return (
     <>
       <Helmet>
-        <title>Election Results & Projections - The Washington Post</title>
+        <title>Election Results & Projections - BBC</title>
         <meta name="description" content="Live election results, projections, and interactive maps for Presidential, Senate, Governor, and House races." />
       </Helmet>
       <Layout>

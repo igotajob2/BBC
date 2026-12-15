@@ -1,9 +1,9 @@
 import { Calendar, Clock, MapPin } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
-// Washington, D.C. timezone
-const WASHINGTON_TIMEZONE = 'America/New_York';
-const WASHINGTON_LOCATION = 'Washington, D.C.';
+// London timezone
+const WASHINGTON_TIMEZONE = 'Europe/London';
+const WASHINGTON_LOCATION = 'London';
 
 export function DateTimeWidget() {
   const [currentTime, setCurrentTime] = useState(new Date());

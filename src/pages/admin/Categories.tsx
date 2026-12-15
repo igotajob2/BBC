@@ -43,16 +43,12 @@ const ICON_OPTIONS = [
 
 // Color options for categories
 const COLOR_OPTIONS = [
-  { value: 'bg-blue-600', label: 'Blue' },
-  { value: 'bg-red-600', label: 'Red' },
-  { value: 'bg-green-600', label: 'Green' },
-  { value: 'bg-amber-500', label: 'Amber' },
-  { value: 'bg-purple-600', label: 'Purple' },
-  { value: 'bg-pink-600', label: 'Pink' },
-  { value: 'bg-cyan-600', label: 'Cyan' },
-  { value: 'bg-orange-500', label: 'Orange' },
-  { value: 'bg-emerald-500', label: 'Emerald' },
-  { value: 'bg-indigo-600', label: 'Indigo' },
+  { value: 'bg-gold', label: 'Gold' },
+  { value: 'bg-category-daily', label: 'Bright gold' },
+  { value: 'bg-category-politics', label: 'Ink' },
+  { value: 'bg-category-world', label: 'Black' },
+  { value: 'bg-category-sports', label: 'Graphite' },
+  { value: 'bg-category-environment', label: 'Muted gold' },
 ];
 
 const AdminCategories = () => {
@@ -354,7 +350,7 @@ const AdminCategories = () => {
   return (
     <AdminGuard>
       <Helmet>
-        <title>Categories - WP Admin</title>
+        <title>Categories - BBC Admin</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 

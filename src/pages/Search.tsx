@@ -51,8 +51,8 @@ const SearchPage = () => {
   return (
     <>
       <Helmet>
-        <title>{query ? `Search: ${query}` : 'Search'} - The Washington Post</title>
-        <meta name="description" content="Search The Washington Post for breaking news, latest updates, and in-depth coverage." />
+        <title>{query ? `Search: ${query}` : 'Search'} - BBC</title>
+        <meta name="description" content="Search BBC for breaking news, latest updates, and in-depth coverage." />
       </Helmet>
 
       <Layout showTicker={false}>

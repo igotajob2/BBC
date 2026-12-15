@@ -185,7 +185,7 @@ const AdminLiveUpdates = () => {
     <AdminGuard>
       <AdminLayout>
         <Helmet>
-          <title>Live Updates - WP Admin</title>
+          <title>Live Updates - BBC Admin</title>
         </Helmet>
 
         <div className="space-y-6">

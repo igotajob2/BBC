@@ -147,7 +147,7 @@ const AdminDashboard = () => {
   return (
     <AdminGuard>
       <Helmet>
-        <title>Dashboard - Washington Post Admin</title>
+        <title>Dashboard - BBC Admin</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
@@ -170,7 +170,7 @@ const AdminDashboard = () => {
             <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary via-primary/90 to-accent p-6 md:p-8 mb-8 text-primary-foreground">
               <div className="relative z-10">
                 <h2 className="font-headline text-2xl md:text-3xl font-bold mb-2">
-                  Welcome back to WP Admin
+                  Welcome back to BBC Admin
                 </h2>
                 <p className="text-primary-foreground/80 mb-4">
                   Manage your news content, track performance, and engage with your audience.
