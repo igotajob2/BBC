@@ -147,6 +147,14 @@ export const hexToHsl = (hex: string): string | null => {
   return `${Math.round(h * 360)} ${Math.round(s * 100)}% ${Math.round(l * 100)}%`;
 };
 
+// Calculate perceived brightness (0-1) so text stays readable on any custom background
+const isLightColor = (hex: string): boolean => {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  if (!result) return true;
+  const [r, g, b] = [result[1], result[2], result[3]].map((value) => parseInt(value, 16) / 255);
+  return 0.299 * r + 0.587 * g + 0.114 * b > 0.5;
+};
+
 // Apply design settings to document
 export const applyDesignSettings = (settings: DesignSettings) => {
   const root = document.documentElement;
@@ -160,6 +168,15 @@ export const applyDesignSettings = (settings: DesignSettings) => {
   if (accentHsl) root.style.setProperty('--accent', accentHsl);
   if (secondaryHsl) root.style.setProperty('--secondary', secondaryHsl);
   if (backgroundHsl) root.style.setProperty('--background', backgroundHsl);
+
+  // Keep foreground readable when a custom background is applied on top of a theme
+  if (isLightColor(settings.backgroundColor)) {
+    root.style.setProperty('--foreground', '270 20% 8%');
+    root.style.setProperty('--muted-foreground', '270 10% 40%');
+  } else {
+    root.style.setProperty('--foreground', '270 5% 95%');
+    root.style.setProperty('--muted-foreground', '270 10% 70%');
+  }
 
   // Apply fonts
   root.style.setProperty('--font-headline', `'${settings.headlineFont}', system-ui, sans-serif`);
