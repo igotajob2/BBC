@@ -1576,3 +1576,13 @@ commit;
 -- Articles are intentionally left empty: publish real reporting through the
 -- admin area rather than seeding invented news stories.
 
+
+
+-- === grants (required after schema reset) ===
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to anon, authenticated, service_role;
+grant all on all routines in schema public to anon, authenticated, service_role;
+grant all on all sequences in schema public to anon, authenticated, service_role;
+alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
+alter default privileges in schema public grant all on functions to anon, authenticated, service_role;
+alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
