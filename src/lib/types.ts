@@ -1,3 +1,5 @@
+import { rebrandContent } from './rebrand';
+
 export interface Category {
   id: string;
   name: string;
@@ -53,7 +55,9 @@ export const parseArticle = (data: unknown): Article => {
     }));
   }
 
-  return {
+  // Legacy rows still carry the previous publisher's copy; normalise strings
+  // (author names, titles, excerpts, body text) as they are parsed.
+  return rebrandContent({
     id: raw.id as string,
     title: raw.title as string,
     slug: raw.slug as string,
@@ -74,7 +78,7 @@ export const parseArticle = (data: unknown): Article => {
     updated_at: raw.updated_at as string,
     published_at: raw.published_at as string | null,
     categories: raw.categories as Category | undefined,
-  };
+  });
 };
 
 export const parseArticles = (data: unknown[]): Article[] => {

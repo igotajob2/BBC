@@ -34,7 +34,7 @@ export function CategorySection({ category, limit = 4 }: CategorySectionProps) {
   if (isLoading) return null;
 
   return (
-    <section className="py-8">
+    <section className="reveal-scroll py-8">
       <div className="reveal mb-6 flex items-end justify-between gap-4 border-b border-border pb-4">
         <div>
           <p className="utility-label mb-2">Section / {category.slug}</p>

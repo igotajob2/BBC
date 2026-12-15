@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { BreakingNewsTicker } from '@/components/news/BreakingNewsTicker';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 
 interface LayoutProps {
   children: ReactNode;
@@ -11,6 +12,7 @@ interface LayoutProps {
 
 export function Layout({ children, showTicker = true }: LayoutProps) {
   const location = useLocation();
+  useScrollReveal();
 
   return (
     <div className="min-h-screen flex flex-col bg-background">

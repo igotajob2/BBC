@@ -130,7 +130,7 @@ export default function Advertise() {
             <div className="space-y-4 text-muted-foreground">
               <p><strong className="text-foreground">Email:</strong> advertising@bbc.com</p>
               <p><strong className="text-foreground">Phone:</strong> +1 (555) 123-4567</p>
-              <p><strong className="text-foreground">Address:</strong> BBC Tower, Washington D.C.</p>
+              <p><strong className="text-foreground">Address:</strong> BBC Tower, London</p>
             </div>
           </div>
 

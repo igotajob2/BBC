@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { Layout } from '@/components/layout/Layout';
 import { FeaturedSection } from '@/components/news/FeaturedSection';
 import { FeaturedCarousel } from '@/components/news/FeaturedCarousel';
@@ -44,7 +46,7 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>BBC - Breaking News, World News & Multimedia</title>
+        <title>BBC - British Broadcasting Corporation | News, Live & Analysis</title>
         <meta name="description" content="BBC delivers breaking news, latest updates, and in-depth coverage of world events, politics, opinion, and more." />
         <meta name="keywords" content="news, breaking news, world news, politics, sports, environment" />
         <link rel="canonical" href="/" />
@@ -68,7 +70,7 @@ const Index = () => {
           <FeaturedSection />
 
           {/* Featured Category Sections */}
-          <div className="my-8 space-y-8">
+          <div className="reveal-scroll my-8 space-y-8">
             <FeaturedCategorySection 
               categorySlug="news" 
               icon="news" 
@@ -86,6 +88,29 @@ const Index = () => {
             />
           </div>
 
+          {/* Cinematic field band — one reveal, real photography */}
+          <section className="reveal-scroll relative my-10 overflow-hidden border border-border">
+            <div className="image-zoom scan-line relative h-[300px] md:h-[400px]">
+              <img
+                src="/images/city.jpg"
+                alt="City at dusk"
+                className="photo-gold h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/45 to-transparent" />
+              <div className="absolute inset-0 flex items-center">
+                <div className="container">
+                  <p className="utility-label !text-gold">From the field / 02</p>
+                  <h2 className="news-headline mt-4 max-w-2xl text-4xl text-white md:text-6xl">
+                    Every story has a place.
+                  </h2>
+                  <Link to="/category/world-news" className="rule-link mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
+                    World coverage <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <AdvertisementBanner position="home_middle" />
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 my-8">
@@ -97,7 +122,7 @@ const Index = () => {
             </div>
             
             {/* Sidebar */}
-            <aside className="space-y-6">
+            <aside className="reveal-scroll space-y-6" style={{ '--delay': '80ms' } as React.CSSProperties}>
               {/* Weather Widget */}
               <WeatherWidget />
               

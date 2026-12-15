@@ -34,15 +34,25 @@ const About = () => {
         <link rel="canonical" href="/about" />
       </Helmet>
       <Layout showTicker={false}>
-        <section className="bg-secondary text-secondary-foreground py-16 md:py-24">
-          <div className="container">
-            <div className="max-w-3xl">
+        <section className="overflow-hidden bg-secondary text-secondary-foreground">
+          <div className="container grid gap-10 py-16 md:grid-cols-[1.1fr_0.9fr] md:items-center md:py-24">
+            <div className="reveal max-w-3xl">
+              <p className="utility-label mb-5 !text-secondary-foreground/55">BBC / About us</p>
               <h1 className="font-headline text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
                 {content.heroTitle}
               </h1>
               <p className="text-xl text-secondary-foreground/80 leading-relaxed">
                 {content.heroDescription}
               </p>
+              <div className="rule-draw mt-8 h-px w-24 bg-gold" />
+            </div>
+            <div
+              className="reveal image-zoom relative h-56 overflow-hidden border border-secondary-foreground/15 md:h-80"
+              style={{ '--delay': '100ms' } as React.CSSProperties}
+            >
+              <img src="/images/world.jpg" alt="World coverage" className="photo-monochrome h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 to-transparent" />
+              <p className="utility-label absolute bottom-4 left-4 !text-white/70">Reporting without borders</p>
             </div>
           </div>
         </section>

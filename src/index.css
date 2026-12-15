@@ -366,6 +366,45 @@
   .shine-effect:hover::after {
     left: 120%;
   }
+
+  /* Scroll entrances — one beat per section, authored with --delay */
+  .reveal-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.75s cubic-bezier(.22, 1, .36, 1), transform 0.75s cubic-bezier(.22, 1, .36, 1);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .reveal-scroll.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Photography is treated as newsprint: monochrome with a warm gold cast */
+  .photo-monochrome { filter: grayscale(1) contrast(1.08); }
+  .photo-gold { filter: grayscale(1) sepia(0.28) saturate(0.85) contrast(1.06); }
+
+  .scan-line {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scan-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, hsl(var(--gold) / 0.13) 50%, transparent 55%);
+    animation: bbc-scan 7s linear infinite;
+    pointer-events: none;
+  }
+
+  .image-zoom img {
+    transition: transform 0.9s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .image-zoom:hover img {
+    transform: scale(1.045);
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -401,6 +440,11 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes bbc-scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
@@ -411,8 +455,15 @@
 
   .breaking-ticker,
   .live-dot,
-  .breaking-pulse {
+  .breaking-pulse,
+  .scan-line::after {
     animation: none !important;
+    transform: none !important;
+  }
+
+  .reveal-scroll,
+  .reveal-scroll.is-visible {
+    opacity: 1 !important;
     transform: none !important;
   }
 }

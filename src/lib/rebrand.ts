@@ -7,6 +7,8 @@ const LEGACY_PATTERNS: [RegExp, string][] = [
   [/the washington post/gi, 'BBC'],
   [/washington post/gi, 'BBC'],
   [/washingtonpost\.com/gi, 'bbc.com'],
+  [/your trusted source for breaking news and in-depth analysis\./gi, 'Independent reporting from around the world.'],
+  [/your trusted source for breaking news/gi, 'Independent reporting from around the world'],
   [/\bWP\b/g, 'BBC'],
 ];
 

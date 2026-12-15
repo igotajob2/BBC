@@ -54,7 +54,7 @@ export function FeaturedSection() {
   }
 
   return (
-    <section className="py-10 md:py-14">
+    <section className="reveal-scroll py-10 md:py-14">
       {/* Header is the single lead of this section. */}
       <div className="reveal mb-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -80,16 +80,22 @@ export function FeaturedSection() {
           ) : latestArticles[0] ? (
             <ArticleCard article={latestArticles[0]} variant="featured" />
           ) : (
-            <div className="frame-corners flex min-h-[340px] flex-col justify-between border border-border bg-card p-6 md:p-10">
-              <div className="flex items-center justify-between">
-                <span className="utility-label">Lead story</span>
+            <div className="frame-corners image-zoom relative flex min-h-[340px] flex-col justify-between overflow-hidden border border-border bg-card p-6 md:p-10">
+              <img
+                src="/images/newsroom.jpg"
+                alt="Newsroom"
+                className="photo-monochrome absolute inset-0 h-full w-full object-cover opacity-30"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+              <div className="relative flex items-center justify-between">
+                <span className="utility-label !text-white/60">Lead story</span>
                 <TrendingUp className="h-5 w-5 text-gold" />
               </div>
-              <div>
-                <p className="font-headline text-3xl md:text-4xl leading-tight max-w-xl">
+              <div className="relative">
+                <p className="font-headline text-3xl md:text-4xl leading-tight max-w-xl text-white">
                   The reporting you need, as it happens.
                 </p>
-                <p className="utility-label mt-5">No featured articles yet</p>
+                <p className="utility-label mt-5 !text-gold">No featured articles yet</p>
               </div>
             </div>
           )}
